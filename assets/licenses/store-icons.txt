@@ -1,0 +1,5 @@
+Store icon sources
+Apple silhouette: https://cdn.simpleicons.org/apple/FFFFFF (Simple Icons)
+Google Play: https://commons.wikimedia.org/wiki/File:Google_Play_2022_icon.svg
+Galaxy Store: https://commons.wikimedia.org/wiki/File:Galaxy_store_logo.png
+These are descriptive platform availability cards. Configure actual app listing links when available and use each store's approved download badge for public download campaigns.
