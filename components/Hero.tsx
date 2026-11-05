@@ -264,14 +264,8 @@ export function Hero() {
             <i /> COMING SOON · SOUTH AFRICA FIRST
           </small>
           <h1 id="hero-title">
-            Always pay less
-            <br />
-            by{" "}
-            <em>
-              knowing
-              <br />
-              more.
-            </em>
+            <span>Always pay less</span>
+            <em>by knowing more.</em>
           </h1>
           <p>
             Discover the promotions that matter to you. Uvali is building one

@@ -37,7 +37,7 @@ export default function Page() {
               </a>
             ))}
           </nav>
-          <Button asChild>
+          <Button asChild color="secondary">
             <a href="#access">Get early access</a>
           </Button>
         </div>
@@ -135,7 +135,11 @@ export default function Page() {
               <GooglePlayButton />
               <AppStoreButton />
               <GalaxyStoreButton />
-            </div><p className="store-availability">Downloads will open after launch. Join early access for availability news.</p>
+            </div>
+            <p className="store-availability">
+              Downloads will open after launch. Join early access for
+              availability news.
+            </p>
           </div>
         </section>
         <section
@@ -201,4 +205,3 @@ export default function Page() {
     </>
   );
 }
-
