@@ -5,6 +5,7 @@ import "./globals.css";
 import "./typography.css";
 import "./ui.css";
 import "./brand-refresh.css";
+import "./editorial-refresh.css";
 
 const displayFont = localFont({
   src: "../public/fonts/anton.woff2",

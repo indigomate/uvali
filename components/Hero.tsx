@@ -19,6 +19,9 @@ import {
   ShoppingBasket,
   Headphones,
   Shirt,
+  Tag,
+  SlidersHorizontal,
+  Bell,
 } from "lucide-react";
 import "./hero.css";
 
@@ -280,13 +283,33 @@ export function Hero() {
               <a href="#discovery">Explore categories</a>
             </Button>
           </div>
-          <div className="hero-caption">
-            <span>01 / DISCOVER</span>
-            <span>02 / EXPLORE</span>
-            <span>03 / SAVE</span>
+          <div className="hero-proof" aria-label="Planned Uvali experience">
+            <span>
+              <Tag aria-hidden />
+              <b>Discover</b>
+              <small>relevant promotions</small>
+            </span>
+            <span>
+              <SlidersHorizontal aria-hidden />
+              <b>Understand</b>
+              <small>the offer details</small>
+            </span>
+            <span>
+              <Bell aria-hidden />
+              <b>Keep track</b>
+              <small>of what you save</small>
+            </span>
           </div>
         </div>
         <div className="promotion-preview" ref={previewRef}>
+          <span className="deal-sticker" aria-hidden>
+            DEMO
+            <br />
+            DEALS
+          </span>
+          <span className="launch-sticker" aria-hidden>
+            SOUTH AFRICA FIRST
+          </span>
           <div className="iphone-stage" data-active={active}>
             <AfricaMap treatment="hero" />
             {views.map((view) => (

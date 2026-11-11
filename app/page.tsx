@@ -8,12 +8,38 @@ import { ShoppingDemo } from "../components/ShoppingDemo";
 import { AfricaMap } from "../components/AfricaMap";
 import { Signup } from "../components/Signup";
 import { market } from "../lib/market";
+import {
+  BookmarkCheck,
+  ListFilter,
+  MapPin,
+  ShoppingBag,
+  Store,
+  Tag,
+} from "lucide-react";
 
 const links = [
   ["Categories", "#discovery"],
   ["Why Uvali", "#how"],
   ["For retailers", "#retailer-section"],
 ];
+const benefits = [
+  {
+    icon: Tag,
+    title: "Relevant to you",
+    body: "Choose your interests and market. Discover promotions across the categories you care about.",
+  },
+  {
+    icon: ListFilter,
+    title: "Clear offer details",
+    body: "See the price, retailer, validity dates and conditions that help you decide whether an offer fits.",
+  },
+  {
+    icon: BookmarkCheck,
+    title: "Good finds, kept together",
+    body: "Save offers you want to revisit, with optional updates planned to help you keep track.",
+  },
+] as const;
+
 function Brand() {
   return (
     <a className="brand" href="#home" aria-label="Uvali home">
@@ -44,108 +70,119 @@ export default function Page() {
       </header>
       <main id="main">
         <ShoppingDemo />
-        <section id="how" className="wrap rule atlas-section">
-          <AfricaMap treatment="margin" />
-          <small>02 / WHY UVALI</small>
-          <h2>
-            More knowing.
-            <br />
-            Better shopping decisions.
-          </h2>
-          <p>
-            One upcoming app designed to make promotions easier to discover,
-            understand and keep track of.
-          </p>
-          <div className="steps">
-            {[
-              [
-                "Relevant to you",
-                "Choose your interests and market. Discover promotions across the categories you care about.",
-              ],
-              [
-                "Clear offer details",
-                "See the price, retailer, validity dates and conditions that help you decide whether an offer fits.",
-              ],
-              [
-                "Good finds, kept together",
-                "Save offers you want to revisit, with optional updates planned to help you keep track.",
-              ],
-            ].map(([title, body], i) => (
-              <div key={title}>
-                <small>0{i + 1} /</small>
-                <h3>{title}</h3>
-                <p>{body}</p>
+        <section id="how" className="why-editorial">
+          <div className="wrap">
+            <div className="why-intro">
+              <div>
+                <small>02 / WHY UVALI</small>
+                <h2>
+                  More knowing.
+                  <br />
+                  Better shopping <mark>decisions.</mark>
+                </h2>
+                <p>
+                  One upcoming app designed to make promotions easier to
+                  discover, understand and keep track of.
+                </p>
               </div>
-            ))}
-          </div>
-          <div className="offer-promise">
-            <strong>Know the details before you buy.</strong>
-            <p>
-              We’re designing offers around clear sources, expiry information
-              and retailer terms. The screens above illustrate that future
-              experience.
-            </p>
+              <div className="type-poster" aria-hidden>
+                <span>KNOW</span>
+                <span>MORE</span>
+                <i>PAY LESS</i>
+              </div>
+            </div>
+            <div className="benefit-list">
+              {benefits.map(({ icon: BenefitIcon, title, body }, i) => {
+                return (
+                  <article key={title}>
+                    <span className="benefit-number">0{i + 1}</span>
+                    <BenefitIcon aria-hidden />
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <div className="offer-promise">
+              <strong>Know the details before you buy.</strong>
+              <p>
+                We’re designing offers around clear sources, expiry information
+                and retailer terms. The screens above illustrate that future
+                experience.
+              </p>
+            </div>
           </div>
         </section>
-        <section className="dark atlas-section" id="vision">
-          <div className="wrap split">
-            <figure className="launch-atlas">
+        <section className="market-story" id="vision">
+          <div className="wrap market-story__grid">
+            <figure className="market-map">
               <AfricaMap treatment="launch" />
               <figcaption>A vision across African markets</figcaption>
             </figure>
-            <div>
+            <div className="market-story__copy">
               <small>03 / AN AFRICAN SHOPPING STORY</small>
-              <h2>
-                Different markets.
-                <br />
-                One reason to know more.
-              </h2>
+              <h2>Different markets. One reason to know more.</h2>
               <p>
                 Our ambition is to bring promotions across African markets into
                 one useful app, with offers relevant to your country, currency
                 and interests.
               </p>
-              <p>
-                We’re preparing to start in South Africa. Additional markets,
-                participating retailers and launch dates will be announced as
-                they’re confirmed.
-              </p>
+              <div className="market-start">
+                <MapPin aria-hidden />
+                <div>
+                  <strong>Starting in South Africa</strong>
+                  <p>
+                    Additional markets, participating retailers and launch
+                    dates will be announced as they’re confirmed.
+                  </p>
+                </div>
+              </div>
               <Button asChild>
                 <a href="#access">Be part of what’s coming</a>
               </Button>
             </div>
           </div>
         </section>
-        <section id="access" className="wrap split">
-          <div>
-            <small>04 / EARLY ACCESS</small>
-            <h2>Be ready for your next good deal.</h2>
-            <p>
-              Join the launch list and be among the first to hear when Uvali
-              becomes available.
-            </p>
-            <p>
-              Discover. Explore. Save. All built around the promotions that
-              matter to you.
-            </p>
-          </div>
-          <div>
-            <Signup />
-            <div className="store-badges" aria-label="Future app availability">
-              <GooglePlayButton />
-              <AppStoreButton />
-              <GalaxyStoreButton />
+        <section id="access" className="access-stage">
+          <div className="wrap access-shell">
+            <div className="access-copy">
+              <small>04 / EARLY ACCESS</small>
+              <h2>Join early access.</h2>
+              <p>
+                Be among the first to hear when Uvali becomes available.
+                Discover. Explore. Save. All built around the promotions that
+                matter to you.
+              </p>
+              <div className="access-paths" aria-hidden>
+                <span>
+                  <ShoppingBag /> Shopper
+                </span>
+                <span>
+                  <Store /> Retailer
+                </span>
+              </div>
             </div>
-            <p className="store-availability">
-              Downloads will open after launch. Join early access for
-              availability news.
-            </p>
+            <div className="access-form">
+              <Signup />
+              <div className="store-badges" aria-label="Future app availability">
+                <GooglePlayButton />
+                <AppStoreButton />
+                <GalaxyStoreButton />
+              </div>
+              <p className="store-availability">
+                Downloads will open after launch. Join early access for
+                availability news.
+              </p>
+            </div>
           </div>
         </section>
         <section
           id="retailer-section"
-          className="wrap rule retailer-invitation"
+          className="wrap retailer-invitation"
         >
+          <Store aria-hidden />
           <div>
             <small>FOR RETAILERS & BRANDS</small>
             <h3>Bring your promotions to interested shoppers.</h3>
@@ -158,10 +195,11 @@ export default function Page() {
             <a href="#retailer-access">Register retailer interest</a>
           </Button>
         </section>
-        <section className="wrap rule prose">
+        <section className="wrap faq-section">
           <small>05 / A FEW THINGS TO KNOW</small>
           <h2>Before we launch.</h2>
-          {[
+          <div className="faq-grid">
+            {[
             [
               "Is Uvali available yet?",
               "Uvali is in development. This landing page introduces the upcoming app. Join early access for launch news.",
@@ -186,12 +224,13 @@ export default function Page() {
               "How can retailers get involved?",
               "Select “A retailer” in the early-access form and enter your store name and email. Retailer participation and affiliate relationships will be identified as they are confirmed.",
             ],
-          ].map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
+            ].map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
         </section>
       </main>
       <footer>

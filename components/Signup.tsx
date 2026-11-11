@@ -47,19 +47,25 @@ export function Signup() {
     >
       <fieldset disabled={busy}>
         <legend>Join early access</legend>
-        <label>
-          I’m joining as
-          <select
-            value={role}
-            onChange={(e) => {
-              setRole(e.target.value);
-              setMessage("");
-            }}
-          >
-            <option value="consumer">A shopper</option>
-            <option value="merchant">A retailer</option>
-          </select>
-        </label>
+        <span className="role-label">I’m joining as</span>
+        <div className="role-switch" role="group" aria-label="Choose your role">
+          {[
+            ["consumer", "A shopper"],
+            ["merchant", "A retailer"],
+          ].map(([value, label]) => (
+            <button
+              type="button"
+              key={value}
+              aria-pressed={role === value}
+              onClick={() => {
+                setRole(value);
+                setMessage("");
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         {role === "merchant" && (
           <label>
             Store name
