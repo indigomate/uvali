@@ -28,7 +28,7 @@ export function Discovery() {
   return (
     <section id="discovery" className="editorial-discovery">
       <div className="wrap">
-        <div className="editorial-heading">
+        <div className="editorial-heading" data-reveal>
           <div>
             <small>01 / PLANNED CATEGORIES</small>
             <h2>
@@ -42,7 +42,7 @@ export function Discovery() {
           </p>
         </div>
 
-        <div className="category-mosaic">
+        <div className="category-mosaic" data-reveal data-reveal-delay="1">
           {featuredCategories.map(({ category, image, alt, className }) => (
             <article className={`category-feature ${className}`} key={category.name}>
               <Image
@@ -76,7 +76,12 @@ export function Discovery() {
           </div>
         </div>
 
-        <div className="deal-rail" aria-label="Illustrative promotion preview">
+        <div
+          className="deal-rail"
+          aria-label="Illustrative promotion preview"
+          data-reveal
+          data-reveal-delay="2"
+        >
           <div className="deal-rail__intro">
             <BadgePercent aria-hidden />
             <span>

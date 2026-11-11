@@ -14,15 +14,220 @@ body {
 }
 
 header {
-  position: relative;
-  z-index: 50;
-  background: var(--forest);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-block: 10px;
+  border: 0;
+  background: #061b15e6;
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: 0 1px 0 #ffffff12;
 }
 
 .nav {
-  max-width: 1536px;
+  width: min(1456px, calc(100% - 28px));
+  max-width: 1456px;
   margin: auto;
-  padding-inline: clamp(20px, 5vw, 80px);
+  padding: 10px 16px 10px 20px;
+  border: 1px solid #ffffff16;
+  border-radius: 999px;
+  background: #0d2b20b8;
+  box-shadow:
+    0 12px 34px #00130d2e,
+    inset 0 1px 0 #ffffff12;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  height: 3px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--mint), var(--sun), var(--coral));
+  box-shadow: 0 0 12px #72edb880;
+  pointer-events: none;
+}
+
+.motion-ready [data-reveal] {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translate3d(0, 38px, 0) scale(0.99);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-ready [data-reveal-delay="1"] {
+  transition-delay: 110ms;
+}
+
+.motion-ready [data-reveal-delay="2"] {
+  transition-delay: 220ms;
+}
+
+.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Untitled UI-inspired skeuomorphic controls, adapted for Uvali's palette. */
+.u-button.u-button {
+  --gloss-x: 50%;
+  --gloss-y: 50%;
+  position: relative;
+  isolation: isolate;
+  min-height: 50px;
+  overflow: hidden;
+  gap: 10px;
+  padding: 7px 8px 7px 20px;
+  border: 1px solid #16865d;
+  background: var(--mint);
+  box-shadow:
+    0 1px 2px #062c1d26,
+    0 8px 20px #0a50352b,
+    inset 0 1px 0 #ffffffa6,
+    inset 0 -2px 0 #075f3d24;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 500ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 500ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 350ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 350ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.u-button.u-button::before,
+.u-button.u-button::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.u-button.u-button::before {
+  inset: 1px;
+  z-index: -1;
+  border: 1px solid #ffffff35;
+  border-radius: inherit;
+  mask-image: linear-gradient(#000, transparent 72%);
+}
+
+.u-button.u-button::after {
+  z-index: -2;
+  width: 150px;
+  height: 150px;
+  left: calc(var(--gloss-x) - 75px);
+  top: calc(var(--gloss-y) - 75px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff8c, transparent 66%);
+  opacity: 0;
+  transform: scale(0.55);
+  transition:
+    opacity 450ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 650ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.u-button.u-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+.u-button.u-button:hover {
+  background: #8cf4c9;
+  box-shadow:
+    0 2px 3px #062c1d2b,
+    0 13px 28px #0a503540,
+    inset 0 1px 0 #fff;
+  transform: translate3d(0, -2px, 0);
+}
+
+.u-button.u-button:hover::after {
+  opacity: 0.72;
+  transform: scale(1);
+}
+
+.u-button.u-button:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+  box-shadow:
+    0 1px 1px #062c1d26,
+    inset 0 2px 5px #064b3338;
+  transition-duration: 120ms;
+}
+
+.u-button__text {
+  padding-inline: 2px;
+}
+
+.u-button__trail {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #0a573a26;
+  border-radius: 50%;
+  background: #052f2130;
+  font-size: 16px;
+  line-height: 1;
+  transition:
+    transform 550ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 350ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.u-button__trail svg {
+  width: 17px;
+  height: 17px;
+}
+
+.u-button:hover .u-button__trail {
+  background: #fff8;
+  transform: translate3d(2px, -2px, 0) rotate(4deg);
+}
+
+.u-button.u-button--secondary {
+  border-color: #8ba296;
+  background: #fffdf9;
+  box-shadow:
+    0 1px 2px #0a271b16,
+    0 8px 18px #0b3c2720,
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 #0b3c2714;
+}
+
+.u-button.u-button--secondary:hover {
+  border-color: #6d8e7c;
+  background: #fff;
+}
+
+.u-button.u-button--secondary .u-button__trail {
+  background: #0b513b12;
+}
+
+.nav .u-button.u-button--secondary,
+.promotion-hero .u-button.u-button--secondary {
+  border-color: #b1c9bb73;
+  background: #ffffff08;
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    0 10px 24px #0002;
+}
+
+.nav .u-button.u-button--secondary:hover,
+.promotion-hero .u-button.u-button--secondary:hover {
+  background: #ffffff16;
+}
+
+.nav .u-button__trail,
+.promotion-hero .u-button--secondary .u-button__trail {
+  border-color: #ffffff20;
+  background: #ffffff12;
+}
+
+.u-button[data-loading="true"] .u-button__text {
+  opacity: 0.62;
 }
 
 .promotion-hero {
@@ -72,6 +277,14 @@ header {
   z-index: 2;
 }
 
+.promotion-preview .iphone-stage {
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.promotion-preview:hover .iphone-stage {
+  transform: scale(1.055) translate3d(0, -6px, 0);
+}
+
 .iphone-stage {
   transform: scale(1.04);
 }
@@ -99,6 +312,7 @@ header {
   clip-path: polygon(50% 0, 61% 9%, 76% 5%, 83% 19%, 97% 24%, 94% 40%, 100% 52%, 91% 64%, 94% 80%, 78% 84%, 69% 98%, 53% 91%, 40% 100%, 29% 90%, 13% 94%, 8% 78%, 0 69%, 7% 54%, 1% 40%, 14% 30%, 15% 14%, 32% 12%);
   rotate: 7deg;
   font-size: 27px;
+  animation: sticker-float 5.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
 }
 
 .launch-sticker {
@@ -111,6 +325,15 @@ header {
   transform: rotate(-7deg);
   font-size: 22px;
   clip-path: polygon(3% 10%, 97% 0, 92% 91%, 7% 100%);
+}
+
+@keyframes sticker-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, -7px, 0) rotate(3deg);
+  }
 }
 
 .hero-proof {
@@ -212,12 +435,50 @@ mark {
 }
 
 .category-feature {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --gloss-x: 50%;
+  --gloss-y: 50%;
   position: relative;
   min-width: 0;
   overflow: hidden;
   border: 1px solid #bfcbbf;
   border-radius: 22px;
   isolation: isolate;
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, 0, 0);
+  transform-style: preserve-3d;
+  box-shadow: 0 16px 40px #1a2f2310;
+  transition:
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-feature::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 260px;
+  height: 260px;
+  left: calc(var(--gloss-x) - 130px);
+  top: calc(var(--gloss-y) - 130px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff5f, transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.6);
+  transition:
+    opacity 500ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.category-feature:hover {
+  box-shadow: 0 25px 55px #1a2f2329;
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, -5px, 0);
+}
+
+.category-feature:hover::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .category-feature::after {
@@ -263,6 +524,7 @@ mark {
   grid-template-columns: auto 1fr auto;
   gap: 10px;
   align-items: end;
+  z-index: 2;
   color: white;
 }
 
@@ -402,6 +664,14 @@ mark {
   gap: 12px;
   min-width: 0;
   padding: 12px 18px;
+  transition:
+    background-color 450ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 450ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.deal-chip:hover {
+  background: #ffffff0b;
+  transform: translate3d(0, -2px, 0);
 }
 
 .deal-chip + .deal-chip {
@@ -795,6 +1065,15 @@ mark {
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
+  box-shadow: inset 0 1px 0 #ffffff90;
+  transition:
+    color 400ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 400ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 400ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.role-switch button:hover {
+  transform: translate3d(0, -1px, 0);
 }
 
 .role-switch button[aria-pressed="true"] {
@@ -805,6 +1084,46 @@ mark {
 .access-form .store-badge {
   min-width: 120px;
   min-height: 58px;
+}
+
+.store-badge {
+  --gloss-x: 50%;
+  --gloss-y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    0 8px 20px #0634211c;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 500ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.store-badge::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 140px;
+  height: 140px;
+  left: calc(var(--gloss-x) - 70px);
+  top: calc(var(--gloss-y) - 70px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff32, transparent 68%);
+  opacity: 0;
+  transition: opacity 400ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.store-badge:hover {
+  box-shadow:
+    inset 0 1px 0 #ffffff35,
+    0 14px 28px #0634212e;
+  transform: translate3d(0, -3px, 0);
+}
+
+.store-badge:hover::before {
+  opacity: 1;
 }
 
 .access-form .store-availability {
@@ -877,6 +1196,21 @@ mark {
   content: "−";
 }
 
+.faq-grid details[open] p {
+  animation: details-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes details-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 footer {
   background: var(--forest);
 }
@@ -942,6 +1276,14 @@ footer {
 }
 
 @media (max-width: 760px) {
+  header {
+    padding-block: 7px;
+  }
+
+  .nav {
+    width: calc(100% - 16px);
+    border-radius: 26px;
+  }
   .promotion-hero .promotion-layout {
     display: block;
     min-height: 0;
@@ -1147,6 +1489,27 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal],
+  .motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .deal-sticker {
+    animation: none;
+  }
+
+  .promotion-preview .iphone-stage,
+  .category-feature,
+  .category-feature > img,
+  .u-button.u-button,
+  .u-button__trail,
+  .store-badge {
+    transition: none;
+  }
+
   .category-feature > img {
     transition: none;
   }

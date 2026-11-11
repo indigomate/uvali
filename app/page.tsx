@@ -8,6 +8,7 @@ import { ShoppingDemo } from "../components/ShoppingDemo";
 import { AfricaMap } from "../components/AfricaMap";
 import { Signup } from "../components/Signup";
 import { market } from "../lib/market";
+import { MotionExperience } from "../components/MotionExperience";
 import {
   BookmarkCheck,
   ListFilter,
@@ -50,6 +51,7 @@ function Brand() {
 export default function Page() {
   return (
     <>
+      <MotionExperience />
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -72,7 +74,7 @@ export default function Page() {
         <ShoppingDemo />
         <section id="how" className="why-editorial">
           <div className="wrap">
-            <div className="why-intro">
+            <div className="why-intro" data-reveal>
               <div>
                 <small>02 / WHY UVALI</small>
                 <h2>
@@ -91,7 +93,7 @@ export default function Page() {
                 <i>PAY LESS</i>
               </div>
             </div>
-            <div className="benefit-list">
+            <div className="benefit-list" data-reveal data-reveal-delay="1">
               {benefits.map(({ icon: BenefitIcon, title, body }, i) => {
                 return (
                   <article key={title}>
@@ -105,7 +107,7 @@ export default function Page() {
                 );
               })}
             </div>
-            <div className="offer-promise">
+            <div className="offer-promise" data-reveal data-reveal-delay="2">
               <strong>Know the details before you buy.</strong>
               <p>
                 We’re designing offers around clear sources, expiry information
@@ -117,11 +119,11 @@ export default function Page() {
         </section>
         <section className="market-story" id="vision">
           <div className="wrap market-story__grid">
-            <figure className="market-map">
+            <figure className="market-map" data-reveal>
               <AfricaMap treatment="launch" />
               <figcaption>A vision across African markets</figcaption>
             </figure>
-            <div className="market-story__copy">
+            <div className="market-story__copy" data-reveal data-reveal-delay="1">
               <small>03 / AN AFRICAN SHOPPING STORY</small>
               <h2>Different markets. One reason to know more.</h2>
               <p>
@@ -147,7 +149,7 @@ export default function Page() {
         </section>
         <section id="access" className="access-stage">
           <div className="wrap access-shell">
-            <div className="access-copy">
+            <div className="access-copy" data-reveal>
               <small>04 / EARLY ACCESS</small>
               <h2>Join early access.</h2>
               <p>
@@ -164,7 +166,7 @@ export default function Page() {
                 </span>
               </div>
             </div>
-            <div className="access-form">
+            <div className="access-form" data-reveal data-reveal-delay="1">
               <Signup />
               <div className="store-badges" aria-label="Future app availability">
                 <GooglePlayButton />
@@ -181,6 +183,7 @@ export default function Page() {
         <section
           id="retailer-section"
           className="wrap retailer-invitation"
+          data-reveal
         >
           <Store aria-hidden />
           <div>
@@ -195,7 +198,7 @@ export default function Page() {
             <a href="#retailer-access">Register retailer interest</a>
           </Button>
         </section>
-        <section className="wrap faq-section">
+        <section className="wrap faq-section" data-reveal>
           <small>05 / A FEW THINGS TO KNOW</small>
           <h2>Before we launch.</h2>
           <div className="faq-grid">
