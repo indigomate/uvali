@@ -1,0 +1,3 @@
+-- Reference markets and categories are inserted by the foundation migration so
+-- staging and production receive the same deterministic data. Add disposable
+-- local-only development records here when needed.

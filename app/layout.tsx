@@ -6,6 +6,8 @@ import "./typography.css";
 import "./ui.css";
 import "./brand-refresh.css";
 import "./editorial-refresh.css";
+import "./auth.css";
+import { AuthProvider } from "@/components/providers/AuthProvider";
 
 const displayFont = localFont({
   src: "../public/fonts/anton.woff2",
@@ -30,7 +32,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       lang="en-ZA"
       className={displayFont.variable + " " + bodyFont.variable}
     >
-      <body>{children}</body>
+      <body>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

@@ -82,6 +82,10 @@ export function Signup() {
             maxLength={254}
           />
         </label>
+        <label className="signup-honeypot" aria-hidden="true">
+          Website
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
         <Checkbox
           name="updates"
           label="Send me occasional Uvali product updates."

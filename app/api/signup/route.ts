@@ -1,55 +1,84 @@
-export async function POST(req: Request) {
-  const reply = (message: string, status: number) =>
-    Response.json({ message }, { status });
-  let data;
+import { z } from "zod";
+import { ConfigurationError } from "@/lib/env";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+
+const signupSchema = z
+  .object({
+    email: z.string().trim().toLowerCase().email().max(254),
+    role: z.enum(["consumer", "merchant"]),
+    store: z.string().trim().max(120).optional(),
+    updates: z.boolean().optional().default(false),
+    website: z.string().max(0).optional(),
+  })
+  .superRefine((value, context) => {
+    if (value.role === "merchant" && !value.store) {
+      context.addIssue({
+        code: "custom",
+        path: ["store"],
+        message: "A store name is required for retailers.",
+      });
+    }
+  });
+
+export async function POST(request: Request) {
+  let body: unknown;
+
   try {
-    data = await req.json();
+    body = await request.json();
   } catch {
-    return reply("Invalid request.", 400);
+    return Response.json({ message: "Invalid request." }, { status: 400 });
   }
-  const email =
-    typeof data?.email === "string" ? data.email.trim().toLowerCase() : "";
-  const role = data?.role;
-  if (data?.updates !== undefined && typeof data.updates !== "boolean")
-    return reply("Invalid updates preference.", 400);
-  const updates = data?.updates === true;
-  const store = typeof data?.store === "string" ? data.store.trim() : "";
-  if (
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    email.length > 254 ||
-    !["consumer", "merchant"].includes(role) ||
-    (role === "merchant" && (!store || store.length > 120))
-  )
-    return reply("Check your email and retailer details.", 400);
-  const url = process.env.SUPABASE_URL,
-    key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key)
-    return reply(
-      "Early access signup is awaiting setup. Your details have not been saved.",
-      503,
+
+  const parsed = signupSchema.safeParse(body);
+  if (!parsed.success) {
+    return Response.json(
+      { message: "Check your email and retailer details." },
+      { status: 400 },
     );
+  }
+
+  if (parsed.data.website) {
+    return Response.json({ message: "You’re on the early-access list. Thank you!" });
+  }
+
   try {
-    const res = await fetch(
-      url + "/rest/v1/early_access?on_conflict=email,role",
+    const supabase = createSupabaseAdminClient();
+    const { email, role, store, updates } = parsed.data;
+    const { error } = await supabase.from("early_access").upsert(
       {
-        method: "POST",
-        headers: {
-          apikey: key,
-          Authorization: "Bearer " + key,
-          "Content-Type": "application/json",
-          Prefer: "resolution=ignore-duplicates,return=minimal",
-        },
-        body: JSON.stringify({
-          email,
-          role,
-          updates,
-          store: role === "merchant" ? store : null,
-        }),
-        signal: AbortSignal.timeout(8000),
+        email,
+        role,
+        updates,
+        store: role === "merchant" ? store : null,
+      },
+      {
+        onConflict: "email,role",
+        ignoreDuplicates: true,
       },
     );
-    if (res.ok)
-      return reply("You’re on the early-access list. Thank you!", 200);
-  } catch {}
-  return reply("We could not confirm your signup. Please try again.", 503);
+
+    if (error) {
+      console.error("Early access insert failed", { code: error.code });
+      return Response.json(
+        { message: "We could not confirm your signup. Please try again." },
+        { status: 503 },
+      );
+    }
+
+    return Response.json({ message: "You’re on the early-access list. Thank you!" });
+  } catch (error) {
+    if (!(error instanceof ConfigurationError)) {
+      console.error("Early access endpoint failed", error);
+    }
+
+    return Response.json(
+      {
+        message:
+          error instanceof ConfigurationError
+            ? "Early access signup is awaiting setup. Your details have not been saved."
+            : "We could not confirm your signup. Please try again.",
+      },
+      { status: 503 },
+    );
+  }
 }
