@@ -72,19 +72,18 @@ header {
   font-weight: 800;
   line-height: 1;
 }
-.brand span {
+.brand-name {
+  color: white;
+}
+.brand-name > span {
   color: var(--mint);
 }
-.brand i {
-  font-style: normal;
-  color: white;
-  border-radius: 8px;
-  width: 32px;
-  height: 32px;
-  font-size: 23px;
-  display: grid;
-  place-items: center;
-  margin-right: 9px;
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  margin-right: 8px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px #0004);
 }
 .nav nav,
 .chips {
@@ -287,6 +286,14 @@ footer {
   }
 }
 @media (max-width: 700px) {
+  .brand {
+    font-size: 29px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    margin-right: 7px;
+  }
   .nav {
     flex-wrap: wrap;
     gap: 15px;

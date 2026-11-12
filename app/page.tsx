@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "../components/base/buttons/button";
 import {
   AppStoreButton,
@@ -7,7 +8,6 @@ import {
 import { ShoppingDemo } from "../components/ShoppingDemo";
 import { AfricaMap } from "../components/AfricaMap";
 import { Signup } from "../components/Signup";
-import { market } from "../lib/market";
 import { MotionExperience } from "../components/MotionExperience";
 import {
   BookmarkCheck,
@@ -44,7 +44,17 @@ const benefits = [
 function Brand() {
   return (
     <a className="brand" href="#home" aria-label="Uvali home">
-      <i style={{ background: market.mark }}>U</i>uvali<span>.</span>
+      <Image
+        className="brand-mark"
+        src="/brand/uvali-mark.png"
+        width={48}
+        height={48}
+        alt=""
+        priority
+      />
+      <span className="brand-name">
+        uvali<span>.</span>
+      </span>
     </a>
   );
 }
