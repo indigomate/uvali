@@ -24,7 +24,7 @@ const bodyFont = localFont({
 export const metadata: Metadata = {
   title: "Uvali | Discover Promotions Across African Markets",
   description:
-    "Always pay less by knowing more. Meet Uvali, the upcoming app for discovering relevant promotions across African markets. Starting in South Africa. Join early access.",
+    "Always pay less by knowing more. Meet Uvali, the app for discovering relevant promotions across African markets. Starting in South Africa. Join early access.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

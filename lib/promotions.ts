@@ -79,7 +79,7 @@ export const previewPromotions: PreviewPromotion[] = [
     referencePrice: 999,
     saving: 200,
     discount: 20,
-    validity: "Illustrative 3-day offer",
+    validity: "3-day offer",
   },
   {
     id: "groceries-basket",
@@ -91,7 +91,7 @@ export const previewPromotions: PreviewPromotion[] = [
     referencePrice: 249,
     saving: 50,
     discount: 20,
-    validity: "Illustrative 3-day offer",
+    validity: "3-day offer",
   },
   {
     id: "fashion-hoodie",
@@ -103,6 +103,6 @@ export const previewPromotions: PreviewPromotion[] = [
     referencePrice: 499,
     saving: 100,
     discount: 20,
-    validity: "Illustrative 3-day offer",
+    validity: "3-day offer",
   },
 ];

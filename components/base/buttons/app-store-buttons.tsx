@@ -7,13 +7,13 @@ function StoreBadge({
   const content = <>
     <Image src={icon} width={32} height={32} alt="" className="store-icon"/>
     <span className="store-label">
-      <small>{href ? "Download on" : "Planned for"}</small>
+      <small>{href ? "Download on" : "Coming to"}</small>
       <strong>{name}</strong>
     </span>
   </>;
   const classes = `store-badge store-badge--${size}`;
   return href ? <a className={classes} href={href} aria-label={`Download Uvali on ${name}`}>{content}</a>
-    : <span className={classes} aria-label={`${name}: planned availability, download not yet available`}>{content}</span>;
+    : <span className={classes} aria-label={`${name}: coming soon`}>{content}</span>;
 }
 export function GooglePlayButton(props: StoreProps) {
   return <StoreBadge {...props} name="Google Play" icon="/store-icons/googleplay.svg"/>;

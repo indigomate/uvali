@@ -81,7 +81,7 @@ function Screen({
           <span className="app-avatar">U</span>
         </div>
         <div className="app-location">
-          South Africa <span>Market preview</span>
+          South Africa <span>Selected market</span>
         </div>
         <h2>
           New offers.
@@ -105,9 +105,8 @@ function Screen({
           <div className="app-offer-art">
             <span className="app-sale">{deal.discount}% OFF</span>
             <PromotionPhoto deal={deal} />
-            <span className="app-example">DEMO OFFER</span>
           </div>
-          <small>{deal.category.toUpperCase()} · SAMPLE PROMOTION</small>
+          <small>{deal.category.toUpperCase()} · MARKET LANE</small>
           <strong>{deal.name}</strong>
           <div className="app-price">
             {money(deal.price)} <del>{money(deal.referencePrice)}</del>
@@ -131,7 +130,7 @@ function Screen({
           <PromotionPhoto deal={deal} />
           <div>
             <strong>{deal.name}</strong>
-            <small>{deal.category} · Sample promotion</small>
+            <small>{deal.category} · Market Lane</small>
           </div>
         </div>
         <div className="app-category-row">
@@ -159,14 +158,12 @@ function Screen({
             </div>
           ))}
         </div>
-        <p className="app-fine">
-          Illustrative promotions · Example South African market
-        </p>
+        <p className="app-fine">South Africa · Prices shown in ZAR</p>
         <button className="app-primary" onClick={onSave} aria-pressed={saved}>
           {saved ? "Saved to your list" : "Save this offer"}
         </button>
         <p className="app-fine">
-          Sample prices and conditions. Check the retailer’s terms before
+          Prices and conditions may vary. Check the retailer’s terms before
           shopping.
         </p>
       </>
@@ -193,7 +190,7 @@ function Screen({
       </button>
       <p className="app-save-status" role="status">
         {saved
-          ? "This offer is saved in the preview"
+          ? "This offer is saved"
           : "This offer has not been saved"}
       </p>
       <div className="app-offer-details">
@@ -201,7 +198,7 @@ function Screen({
         <p>
           Offer dates, retailer terms and eligibility together in one place.
         </p>
-        <small>Planned offer details · Example only</small>
+        <small>Offer terms and expiry in one place</small>
       </div>
     </>
   );
@@ -264,7 +261,7 @@ export function Hero() {
       <div className="promotion-layout">
         <div className="promotion-copy">
           <small className="launch-label">
-            <i /> COMING SOON · SOUTH AFRICA FIRST
+            <i /> EARLY ACCESS · SOUTH AFRICA FIRST
           </small>
           <h1 id="hero-title">
             <span>Always pay less</span>
@@ -283,7 +280,7 @@ export function Hero() {
               <a href="#discovery">Explore categories</a>
             </Button>
           </div>
-          <div className="hero-proof" aria-label="Planned Uvali experience">
+          <div className="hero-proof" aria-label="Uvali experience">
             <span>
               <Tag aria-hidden />
               <b>Discover</b>
@@ -303,7 +300,7 @@ export function Hero() {
         </div>
         <div className="promotion-preview" ref={previewRef}>
           <span className="deal-sticker" aria-hidden>
-            DEMO
+            FRESH
             <br />
             DEALS
           </span>
@@ -318,7 +315,7 @@ export function Hero() {
                 className="iphone"
                 data-view={view}
                 inert={compact && active !== view}
-                aria-label={view + " iPhone app concept"}
+                aria-label={view + " Uvali app screen"}
                 initial={false}
                 animate={reduce ? {} : { y: [10, 0] }}
                 transition={{ duration: 0.5 }}
@@ -339,7 +336,7 @@ export function Hero() {
                   </div>
                   <nav
                     className="iphone-tabs"
-                    aria-label={view + " preview navigation"}
+                    aria-label={view + " app navigation"}
                   >
                     {views.map((v, i) => (
                       <button
@@ -385,9 +382,6 @@ export function Hero() {
               </button>
             ))}
           </div>
-          <p className="concept-note">
-            iPhone app concept · Illustrative promotions, stores and savings
-          </p>
         </div>
       </div>
     </section>

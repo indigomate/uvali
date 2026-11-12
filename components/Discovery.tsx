@@ -30,7 +30,7 @@ export function Discovery() {
       <div className="wrap">
         <div className="editorial-heading" data-reveal>
           <div>
-            <small>01 / PLANNED CATEGORIES</small>
+            <small>SHOPPING CATEGORIES</small>
             <h2>
               Promotions for the things <mark>you buy.</mark>
             </h2>
@@ -61,7 +61,7 @@ export function Discovery() {
             </article>
           ))}
 
-          <div className="category-index" aria-label="More planned categories">
+          <div className="category-index" aria-label="More shopping categories">
             {categories.slice(3).map((category) => (
               <div key={category.name}>
                 <i style={{ background: category.tint }} aria-hidden>
@@ -78,15 +78,15 @@ export function Discovery() {
 
         <div
           className="deal-rail"
-          aria-label="Illustrative promotion preview"
+          aria-label="Promotion highlights"
           data-reveal
           data-reveal-delay="2"
         >
           <div className="deal-rail__intro">
             <BadgePercent aria-hidden />
             <span>
-              <strong>Live deals preview</strong>
-              <small>The kinds of offers we’re designing Uvali to surface.</small>
+              <strong>Deals worth knowing</strong>
+              <small>Relevant offers, gathered in one place.</small>
             </span>
           </div>
           <div className="deal-rail__items">
@@ -103,18 +103,13 @@ export function Discovery() {
                 <span>
                   <strong>{promotion.name}</strong>
                   <small>
-                    {money(promotion.price)} · <b>Preview</b>
+                    {money(promotion.price)} · <b>Offer</b>
                   </small>
                 </span>
               </div>
             ))}
           </div>
         </div>
-
-        <p className="coverage-note">
-          Illustrative promotions only. Category and retailer coverage will be
-          confirmed as we prepare to launch.
-        </p>
       </div>
     </section>
   );

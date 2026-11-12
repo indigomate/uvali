@@ -15,7 +15,7 @@ export function PhoneChrome({
     <>
       <div
         className="iphone-status" role="img"
-        aria-label="Example iPhone status: 9:41, full signal, Wi-Fi connected, battery gauge mostly full"
+        aria-label="iPhone status: 9:41, full signal, Wi-Fi connected, battery gauge mostly full"
       >
         <b>9:41</b>
         <div className="status-indicators" aria-hidden="true">
@@ -33,7 +33,7 @@ export function PhoneChrome({
         <button
           className="phone-bell"
           aria-label={
-            open ? "Close sample notifications" : "Open sample notifications"
+            open ? "Close notifications" : "Open notifications"
           }
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -45,7 +45,7 @@ export function PhoneChrome({
       {open && (
         <section
           className="phone-notifications"
-          aria-label="Sample notifications"
+          aria-label="Notifications"
         >
           <div className="notification-heading">
             <strong>Notifications</strong>
@@ -56,9 +56,7 @@ export function PhoneChrome({
               <X />
             </button>
           </div>
-          <small className="notification-example">
-            PREVIEW · SAMPLE MESSAGES
-          </small>
+          <small className="notification-example">RECENT UPDATES</small>
           {!dismissed ? (
             <div className="notification-message">
               <span className="notification-logo">u</span>
@@ -77,7 +75,7 @@ export function PhoneChrome({
               </div>
               <button
                 className="notification-dismiss"
-                aria-label="Dismiss sample notification"
+                aria-label="Dismiss notification"
                 onClick={() => setDismissed(true)}
               >
                 <X />

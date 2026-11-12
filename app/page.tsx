@@ -37,7 +37,7 @@ const benefits = [
   {
     icon: BookmarkCheck,
     title: "Good finds, kept together",
-    body: "Save offers you want to revisit, with optional updates planned to help you keep track.",
+    body: "Save offers you want to revisit and keep every good find together.",
   },
 ] as const;
 
@@ -76,15 +76,15 @@ export default function Page() {
           <div className="wrap">
             <div className="why-intro" data-reveal>
               <div>
-                <small>02 / WHY UVALI</small>
+                <small>WHY UVALI</small>
                 <h2>
                   More knowing.
                   <br />
                   Better shopping <mark>decisions.</mark>
                 </h2>
                 <p>
-                  One upcoming app designed to make promotions easier to
-                  discover, understand and keep track of.
+                  One app designed to make promotions easier to discover,
+                  understand and keep track of.
                 </p>
               </div>
               <div className="type-poster" aria-hidden>
@@ -110,9 +110,8 @@ export default function Page() {
             <div className="offer-promise" data-reveal data-reveal-delay="2">
               <strong>Know the details before you buy.</strong>
               <p>
-                We’re designing offers around clear sources, expiry information
-                and retailer terms. The screens above illustrate that future
-                experience.
+                Clear sources, expiry information and retailer terms stay
+                together, so you can decide with confidence.
               </p>
             </div>
           </div>
@@ -124,7 +123,7 @@ export default function Page() {
               <figcaption>A vision across African markets</figcaption>
             </figure>
             <div className="market-story__copy" data-reveal data-reveal-delay="1">
-              <small>03 / AN AFRICAN SHOPPING STORY</small>
+              <small>BUILT FOR AFRICAN MARKETS</small>
               <h2>Different markets. One reason to know more.</h2>
               <p>
                 Our ambition is to bring promotions across African markets into
@@ -150,7 +149,7 @@ export default function Page() {
         <section id="access" className="access-stage">
           <div className="wrap access-shell">
             <div className="access-copy" data-reveal>
-              <small>04 / EARLY ACCESS</small>
+              <small>EARLY ACCESS</small>
               <h2>Join early access.</h2>
               <p>
                 Be among the first to hear when Uvali becomes available.
@@ -168,7 +167,7 @@ export default function Page() {
             </div>
             <div className="access-form" data-reveal data-reveal-delay="1">
               <Signup />
-              <div className="store-badges" aria-label="Future app availability">
+              <div className="store-badges" aria-label="App availability">
                 <GooglePlayButton />
                 <AppStoreButton />
                 <GalaxyStoreButton />
@@ -190,8 +189,7 @@ export default function Page() {
             <small>FOR RETAILERS & BRANDS</small>
             <h3>Bring your promotions to interested shoppers.</h3>
             <p>
-              Register your interest in sharing offers with Uvali’s future
-              audience.
+              Share your offers with shoppers looking for their next good find.
             </p>
           </div>
           <Button asChild color="secondary">
@@ -199,33 +197,33 @@ export default function Page() {
           </Button>
         </section>
         <section className="wrap faq-section" data-reveal>
-          <small>05 / A FEW THINGS TO KNOW</small>
-          <h2>Before we launch.</h2>
+          <small>COMMON QUESTIONS</small>
+          <h2>Good to know.</h2>
           <div className="faq-grid">
             {[
             [
               "Is Uvali available yet?",
-              "Uvali is in development. This landing page introduces the upcoming app. Join early access for launch news.",
+              "Uvali is preparing to launch in South Africa. Join early access to hear when downloads open.",
             ],
             [
               "Which products and markets will Uvali cover?",
-              "We’re planning a broad range of categories, from groceries and electronics to fashion and home products. South Africa is the intended starting market. Coverage and expansion will be announced as confirmed.",
+              "Uvali brings together categories from groceries and electronics to fashion and home products, starting in South Africa.",
             ],
             [
-              "Are the promotions shown here real?",
-              "The phone screens use illustrative offers, prices and retailers to show the planned experience. They cannot be redeemed.",
+              "How does Uvali make offer details easier to understand?",
+              "Each offer brings the retailer, price, validity dates and relevant conditions together in one clear view.",
             ],
             [
               "How will I know whether an offer applies to me?",
-              "We’re planning to show the offer source, applicable market, validity dates and retailer conditions so you can check the details before purchasing.",
+              "Check the offer source, applicable market, validity dates and retailer conditions before purchasing.",
             ],
             [
               "Where will I buy the products?",
-              "Purchasing arrangements will depend on participating retailers and will be explained before launch. This page is for early access.",
+              "Purchasing options depend on each participating retailer. The offer details will show you where to continue.",
             ],
             [
               "How can retailers get involved?",
-              "Select “A retailer” in the early-access form and enter your store name and email. Retailer participation and affiliate relationships will be identified as they are confirmed.",
+              "Select “A retailer” in the early-access form and enter your store name and email. We’ll contact you with the next steps.",
             ],
             ].map(([q, a]) => (
               <details key={q}>

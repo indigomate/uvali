@@ -265,15 +265,6 @@
   top: 2cqw;
   left: 2cqw;
 }
-.app-example {
-  position: absolute;
-  bottom: 2cqw;
-  right: 2cqw;
-  font:
-    2.3cqw ui-monospace,
-    monospace;
-  color: #35533d;
-}
 .app-offer > small {
   display: block;
   font-size: 2.6cqw;
@@ -550,18 +541,6 @@
   background: #d8efcc;
   color: #173b24;
 }
-.concept-note {
-  font-size: 11px;
-  color: #bacfc0;
-  margin: 12px 0 0;
-}
-.compare-preview-link {
-  font-size: 11px;
-  color: #c9ead1;
-  margin-top: 8px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .category-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -618,12 +597,6 @@
 }
 .category-detail h3 {
   font-size: 23px;
-}
-.demo-comparison {
-  margin-top: 35px;
-}
-.demo-comparison > summary {
-  padding: 12px 0;
 }
 @media (max-width: 1050px) {
   .promotion-layout {
@@ -690,9 +663,6 @@
   .preview-switcher {
     margin-top: 20px;
   }
-  .concept-note {
-    font-size: 10px;
-  }
   .category-cards {
     gap: 10px;
   }
@@ -735,7 +705,6 @@
 .app-price del{color:#bbcab7}
 .app-offer .app-primary{width:calc(100% - 8cqw);margin:0 4cqw 4cqw;border-radius:20cqw;background:#d9f4c5;color:#183322}
 .app-offer-art .app-sale{z-index:1;border-radius:20cqw}
-.app-example{z-index:1}
 .app-product-mini{border-radius:6cqw;background:#e8eddf}
 .app-product-mini>.headphone-photo{width:27%;height:25cqw;flex-shrink:0}
 .app-saved-card{border:0;background:#111a14;color:#f0f8eb;border-radius:7cqw}
@@ -745,7 +714,6 @@
 .app-primary{border-radius:20cqw}
 .app-comparisons>div{border-radius:5cqw}
 
-/* iOS concept chrome. Status values are illustrative, shared across the previews. */
 .iphone-status{height:9.5%;padding-inline:8%;position:relative;z-index:6;font-size:4.1cqw}
 .status-indicators{display:flex;align-items:center;gap:1.1cqw}
 .status-indicators>svg{width:4.6cqw;height:4.6cqw}
